@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>José Rizal Showcase — Biography & Legacy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .showcase-header {
+      text-align: center;
+      margin-bottom: 60px;
+      padding: 60px 0;
+      background: linear-gradient(135deg, var(--bg), var(--muted));
+      border-radius: 24px;
+      border: 2px solid rgba(139,69,19,0.3);
+    }
+    
+    .showcase-title {
+      font-size: clamp(36px, 6vw, 80px);
+      font-weight: 700;
+      color: var(--font-color);
+      margin-bottom: 20px;
+      text-shadow: 2px 2px 4px rgba(139,69,19,0.3);
+    }
+    
+    .showcase-subtitle {
+      font-size: clamp(18px, 3vw, 28px);
+      color: var(--accent);
+      font-style: italic;
+      opacity: 0.9;
+    }
+    
+    .biography-container {
+      max-height: 70vh;
+      overflow-y: auto;
+      padding: 20px;
+      background: var(--card-bg);
+      border-radius: 20px;
+      border: 1px solid rgba(139,69,19,0.3);
+      backdrop-filter: blur(20px);
+      margin: 40px 0;
+    }
+    
+    .bio-card {
+      background: rgba(139, 69, 19, 0.08);
+      border: 1px solid rgba(139,69,19,0.2);
+      border-radius: 16px;
+      padding: 30px;
+      margin-bottom: 30px;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .bio-card::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 4px;
+      height: 100%;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+    
+    .bio-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 30px rgba(139,69,19,0.2);
+      border-color: rgba(139,69,19,0.4);
+    }
+    
+    .bio-card h3 {
+      color: var(--font-color);
+      font-size: 28px;
+      font-weight: 600;
+      margin-bottom: 20px;
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 10px;
+      display: inline-block;
+    }
+    
+    .bio-card p {
+      color: var(--font-color);
+      line-height: 1.7;
+      margin-bottom: 16px;
+      opacity: 0.9;
+    }
+    
+    .bio-card .highlight-text {
+      background: rgba(210,105,30,0.2);
+      padding: 12px 16px;
+      border-radius: 12px;
+      border-left: 4px solid var(--accent);
+      margin: 20px 0;
+      font-style: italic;
+    }
+    
+    .explore-section {
+      background: rgba(139,69,19,0.1);
+      border-radius: 20px;
+      padding: 40px;
+      margin-top: 60px;
+      border: 1px solid rgba(139,69,19,0.2);
+    }
+    
+    .explore-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      margin-top: 40px;
+    }
+    
+    .explore-card {
+      background: var(--card-bg);
+      border-radius: 16px;
+      padding: 25px;
+      text-align: center;
+      transition: all 0.3s ease;
+      border: 1px solid rgba(139,69,19,0.2);
+      backdrop-filter: blur(10px);
+    }
+    
+    .explore-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(139,69,19,0.3);
+      border-color: var(--primary);
+    }
+    
+    .explore-card h4 {
+      color: var(--font-color);
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 15px;
+    }
+    
+    .explore-card p {
+      color: var(--font-color);
+      opacity: 0.8;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+    
+    .explore-card .explore-btn {
+      display: inline-block;
+      background: var(--primary);
+      color: var(--font-color);
+      padding: 12px 24px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      border: 2px solid var(--primary);
+    }
+    
+    .explore-card .explore-btn:hover {
+      background: var(--accent);
+      transform: scale(1.05);
+    }
+    
+    .back-nav {
+      position: fixed;
+      top: 120px;
+      left: 40px;
+      z-index: 100;
+    }
+    
+    .back-nav a {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--font-color);
+      text-decoration: none;
+      background: rgba(139,69,19,0.2);
+      padding: 12px 20px;
+      border-radius: 12px;
+      border: 1px solid rgba(139,69,19,0.3);
+      backdrop-filter: blur(10px);
+      transition: all 0.3s ease;
+    }
+    
+    .back-nav a:hover {
+      background: rgba(139,69,19,0.4);
+      transform: translateX(-5px);
+    }
+    
+    .biography-container::-webkit-scrollbar {
+      width: 8px;
+    }
+    
+    .biography-container::-webkit-scrollbar-track {
+      background: rgba(139,69,19,0.1);
+      border-radius: 4px;
+    }
+    
+    .biography-container::-webkit-scrollbar-thumb {
+      background: var(--primary);
+      border-radius: 4px;
+    }
+    
+    .biography-container::-webkit-scrollbar-thumb:hover {
+      background: var(--accent);
+    }
+    
+    @media (max-width: 768px) {
+      .explore-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+      
+      .back-nav {
+        position: static;
+        margin-bottom: 20px;
+      }
+      
+      .back-nav a {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1>Rizal Showcase</h1>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="biography.html">Biography</a>
+        <a href="timeline.html">Timeline</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="back-nav">
+    <a href="index.html">← Back to Main</a>
+  </div>
+
+  <main class="container">
+    <div class="showcase-header">
+      <h1 class="showcase-title">Welcome to the José Rizal Showcase</h1>
+      <p class="showcase-subtitle">Discover the life and legacy of the Philippine National Hero</p>
+    </div>
+
+    <div class="biography-container">
+      <div class="bio-card">
+        <h3>Who is José Rizal?</h3>
+        <p>José Protacio Rizal Mercado y Alonso Realonda was a Filipino nationalist, writer, and reformist born on June 19, 1861, in Calamba, Laguna. He was a doctor, novelist, and patriot who fought for freedom through peaceful means. His intelligence, love for learning, and courage made him the most respected hero in Philippine history.</p>
+      </div>
+
+      <div class="bio-card">
+        <h3>Early Life</h3>
+        <p>Rizal grew up in a close-knit family that valued education and faith. His mother, Teodora Alonso, taught him to read and write at an early age. His father, Francisco Mercado, inspired his discipline and love for hard work.</p>
+        <div class="highlight-text">
+          At 16, Rizal graduated with honors from Ateneo Municipal de Manila and continued to study philosophy and medicine to help his fellow Filipinos.
+        </div>
+      </div>
+
+      <div class="bio-card">
+        <h3>A Man of Many Talents</h3>
+        <p>Rizal was fluent in more than ten languages and skilled in science, arts, and literature. He wrote novels, essays, and poems that awakened Filipino nationalism.</p>
+        <div class="highlight-text">
+          His best-known works, Noli Me Tangere and El Filibusterismo, exposed social injustice under Spanish rule and inspired Filipinos to seek reform.
+        </div>
+      </div>
+
+      <div class="bio-card">
+        <h3>Champion of Education and Reform</h3>
+        <p>Rizal believed that education was the key to freedom. He wanted Filipinos to gain knowledge, speak for themselves, and stand as equals among nations.</p>
+        <div class="highlight-text">
+          He founded La Liga Filipina in 1892, a civic organization promoting unity and progress through peaceful change.
+        </div>
+      </div>
+
+      <div class="bio-card">
+        <h3>Final Days and Execution</h3>
+        <p>Accused of supporting the revolution, Rizal was imprisoned and tried by the Spanish authorities. On December 30, 1896, he was executed at Bagumbayan, now Luneta Park.</p>
+        <div class="highlight-text">
+          His final poem, Mi Último Adiós, expressed his love for his country and his hope for its independence.
+        </div>
+      </div>
+
+      <div class="bio-card">
+        <h3>Legacy</h3>
+        <p>Rizal's life continues to inspire generations of Filipinos. He showed that true patriotism means serving the country with knowledge, compassion, and integrity.</p>
+        <div class="highlight-text">
+          His writings, ideas, and sacrifice remain the foundation of the nation's identity.
+        </div>
+      </div>
+    </div>
+
+    <section class="explore-section">
+      <h2 style="text-align: center; margin-bottom: 20px; color: var(--font-color); font-size: 32px;">Explore the Site</h2>
+      <p style="text-align: center; opacity: 0.8; margin-bottom: 40px; font-style: italic;">
+        Dive deeper into different aspects of Rizal's life and contributions
+      </p>
+
+      <div class="explore-grid">
+        <div class="explore-card">
+          <h4>Family</h4>
+          <p>Learn about the people who shaped Rizal's values and supported his journey.</p>
+          <a href="family.html" class="explore-btn">Explore Family</a>
+        </div>
+
+        <div class="explore-card">
+          <h4>Life and Works</h4>
+          <p>Discover his education, writings, and achievements that changed Philippine history.</p>
+          <a href="works.html" class="explore-btn">Explore Works</a>
+        </div>
+
+        <div class="explore-card">
+          <h4>Travel</h4>
+          <p>Follow his journey across Asia and Europe that broadened his revolutionary vision.</p>
+          <a href="travel.html" class="explore-btn">Explore Travels</a>
+        </div>
+
+        <div class="explore-card">
+          <h4>Trial and Legacy</h4>
+          <p>Understand his courage during trial and his lasting influence on the nation.</p>
+          <a href="legacy.html" class="explore-btn">Explore Legacy</a>
+        </div>
+
+        <div class="explore-card">
+          <h4>Timeline</h4>
+          <p>Trace the milestones of his life and contributions in chronological order.</p>
+          <a href="timeline.html" class="explore-btn">View Timeline</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>The complete story of José Rizal's life and legacy</p>
+      <p><a href="index.html" style="color: var(--primary);">Return to main site</a> | <a href="timeline.html" style="color: var(--primary);">View Timeline</a></p>
+    </div>
+  </footer>
+
+  <script>
+    // Smooth scroll animation for biography cards
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.bio-card').forEach((card, index) => {
+      card.style.opacity = '0';
+      card.style.transform = 'translateY(30px)';
+      card.style.transition = `opacity 0.6s ease ${index * 0.15}s, transform 0.6s ease ${index * 0.15}s`;
+      observer.observe(card);
+    });
+
+    // Explore card animations
+    document.querySelectorAll('.explore-card').forEach((card, index) => {
+      card.style.opacity = '0';
+      card.style.transform = 'translateY(30px)';
+      card.style.transition = `opacity 0.6s ease ${index * 0.1}s, transform 0.6s ease ${index * 0.1}s`;
+      
+      setTimeout(() => {
+        card.style.opacity = '1';
+        card.style.transform = 'translateY(0)';
+      }, 1000 + (index * 100));
+    });
+
+    // Smooth scrolling for navigation
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const target = document.querySelector(link.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    });
+  </script>
+</body>
+</html>

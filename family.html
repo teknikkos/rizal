@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Rizal's Family — The People Who Shaped His Life</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .family-header {
+      text-align: center;
+      margin-bottom: 60px;
+      padding: 60px 0;
+      background: linear-gradient(135deg, var(--bg), var(--muted));
+      border-radius: 24px;
+      border: 2px solid rgba(139,69,19,0.3);
+    }
+    
+    .family-title {
+      font-size: clamp(36px, 6vw, 80px);
+      font-weight: 700;
+      color: var(--font-color);
+      margin-bottom: 20px;
+      text-shadow: 2px 2px 4px rgba(139,69,19,0.3);
+    }
+    
+    .family-subtitle {
+      font-size: clamp(18px, 3vw, 28px);
+      color: var(--accent);
+      font-style: italic;
+      opacity: 0.9;
+    }
+    
+    .family-container {
+      max-height: 70vh;
+      overflow-y: auto;
+      padding: 20px;
+      background: var(--card-bg);
+      border-radius: 20px;
+      border: 1px solid rgba(139,69,19,0.3);
+      backdrop-filter: blur(20px);
+      margin: 40px 0;
+    }
+    
+    .family-card {
+      background: rgba(139, 69, 19, 0.08);
+      border: 1px solid rgba(139,69,19,0.2);
+      border-radius: 16px;
+      padding: 30px;
+      margin-bottom: 30px;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .family-card::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 4px;
+      height: 100%;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+    
+    .family-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 30px rgba(139,69,19,0.2);
+      border-color: rgba(139,69,19,0.4);
+    }
+    
+    .family-card h3 {
+      color: var(--font-color);
+      font-size: 28px;
+      font-weight: 600;
+      margin-bottom: 20px;
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 10px;
+      display: inline-block;
+    }
+    
+    .family-card p {
+      color: var(--font-color);
+      line-height: 1.7;
+      margin-bottom: 16px;
+      opacity: 0.9;
+    }
+    
+    .parent-card {
+      background: rgba(210,105,30,0.1);
+      border: 2px solid var(--accent);
+    }
+    
+    .parent-card h3 {
+      color: var(--accent);
+    }
+    
+    .sibling-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+    
+    .sibling-item {
+      background: rgba(139,69,19,0.05);
+      padding: 20px;
+      border-radius: 12px;
+      border: 1px solid rgba(139,69,19,0.2);
+    }
+    
+    .sibling-item h4 {
+      color: var(--font-color);
+      margin: 0 0 8px 0;
+      font-size: 18px;
+      font-weight: 600;
+    }
+    
+    .sibling-item p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--font-color);
+      opacity: 0.8;
+    }
+    
+    .back-nav {
+      position: fixed;
+      top: 120px;
+      left: 40px;
+      z-index: 100;
+    }
+    
+    .back-nav a {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--font-color);
+      text-decoration: none;
+      background: rgba(139,69,19,0.2);
+      padding: 12px 20px;
+      border-radius: 12px;
+      border: 1px solid rgba(139,69,19,0.3);
+      backdrop-filter: blur(10px);
+      transition: all 0.3s ease;
+    }
+    
+    .back-nav a:hover {
+      background: rgba(139,69,19,0.4);
+      transform: translateX(-5px);
+    }
+    
+    .family-container::-webkit-scrollbar {
+      width: 8px;
+    }
+    
+    .family-container::-webkit-scrollbar-track {
+      background: rgba(139,69,19,0.1);
+      border-radius: 4px;
+    }
+    
+    .family-container::-webkit-scrollbar-thumb {
+      background: var(--primary);
+      border-radius: 4px;
+    }
+    
+    .family-container::-webkit-scrollbar-thumb:hover {
+      background: var(--accent);
+    }
+    
+    @media (max-width: 768px) {
+      .sibling-list {
+        grid-template-columns: 1fr;
+      }
+      
+      .back-nav {
+        position: static;
+        margin-bottom: 20px;
+      }
+      
+      .back-nav a {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1>Rizal Family</h1>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="biography.html">Biography</a>
+        <a href="works.html">Works</a>
+        <a href="travel.html">Travel</a>
+        <a href="legacy.html">Legacy</a>
+        <a href="timeline.html">Timeline</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="back-nav">
+    <a href="biography.html">← Back to Biography</a>
+  </div>
+
+  <main class="container">
+    <div class="family-header">
+      <h1 class="family-title">Rizal's Family</h1>
+      <p class="family-subtitle">The people who shaped his values and supported his revolutionary journey</p>
+    </div>
+
+    <div class="family-container">
+      <div class="family-card">
+        <h3>Overview</h3>
+        <p>José Protacio Rizal Mercado y Alonzo Realonda was born on June 19, 1861, in Calamba, Laguna. He came from a middle-class Filipino family known for their education and values.</p>
+      </div>
+
+      <div class="family-card parent-card">
+        <h3>Parents</h3>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 20px;">
+          <div>
+            <h4 style="color: var(--accent); margin-bottom: 12px;">Francisco Mercado Rizal</h4>
+            <p>A hardworking farmer educated in Latin and philosophy.</p>
+          </div>
+          <div>
+            <h4 style="color: var(--accent); margin-bottom: 12px;">Teodora Alonso Realonda</h4>
+            <p>Intelligent and religious, she was Rizal's first teacher and deeply influenced his love for learning.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="family-card">
+        <h3>Siblings (11)</h3>
+        <div class="sibling-list">
+          <div class="sibling-item">
+            <h4>Saturnina</h4>
+            <p>Eldest, helped manage Rizal's education.</p>
+          </div>
+          <div class="sibling-item">
+            <h4>Paciano</h4>
+            <p>Only brother, supported Rizal financially and shared his ideals.</p>
+          </div>
+          <div class="sibling-item">
+            <h4>Narcisa</h4>
+            <p>Helped finance the publication of Noli Me Tangere.</p>
+          </div>
+          <div class="sibling-item">
+            <h4>Olimpia</h4>
+            <p>Married Silvestre Ubaldo.</p>
+          </div>
+          <div class="sibling-item">
+            <h4>Lucia</h4>
+            <p>Married Mariano Herbosa, who was denied Christian burial for being linked to Rizal.</p>
+          </div>
+          <div class="sibling-item">
+            <h4>Maria</h4>
+            <p>Married Daniel Faustino Cruz.</p>
+          </div>
+          <div class="sibling-item">
+            <h4>Concepcion</h4>
+            <p>Died at age 3, her death saddened Rizal deeply.</p>
+          </div>
+          <div class="sibling-item">
+            <h4>Josefa</h4>
+            <p>Member of the Katipunan.</p>
+          </div>
+          <div class="sibling-item">
+            <h4>Trinidad</h4>
+            <p>Kept Rizal's final poem, Mi Último Adiós.</p>
+          </div>
+          <div class="sibling-item">
+            <h4>Soledad</h4>
+            <p>Youngest, became a teacher.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Rizal's family: The foundation of his revolutionary spirit</p>
+      <p><a href="biography.html" style="color: var(--primary);">Back to Biography</a> | <a href="index.html" style="color: var(--primary);">Home</a></p>
+    </div>
+  </footer>
+
+  <script>
+    // Smooth scroll animation for family cards
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.family-card').forEach((card, index) => {
+      card.style.opacity = '0';
+      card.style.transform = 'translateY(30px)';
+      card.style.transition = `opacity 0.6s ease ${index * 0.15}s, transform 0.6s ease ${index * 0.15}s`;
+      observer.observe(card);
+    });
+
+    // Smooth scrolling for navigation
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const target = document.querySelector(link.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
